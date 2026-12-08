@@ -155,3 +155,17 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# dsh-assistant build output and local profile state
+lib/
+.devhome/
+.tmp/
+.tmp-*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.tgz
+
+# Python 桥接脚本的字节码缓存（不发布、不提交）
+__pycache__/
+*.pyc

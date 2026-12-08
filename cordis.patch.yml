@@ -1,0 +1,54 @@
+# @xirang-ai/dsh-assistant bundle layer.
+#
+# `insert:` is required: a top-level `- id:` row replaces an existing row, and
+# the Loader silently skips a replacement whose target does not exist.
+#
+# The row `name` must stay the package root (bare package name): the Web module
+# composer resolves `<entry name>/package.json` to read `dsh.client`; a subpath
+# row cannot resolve that manifest, so the browser half would never be
+# discovered and the sidebar entry would never appear.
+#
+# The config block is the bundle's default; a profile patch can override it:
+#
+#   - id: assistant
+#     config:
+#       dataDir: '/absolute/path'
+- insert:
+    - id: assistant
+      name: '@xirang-ai/dsh-assistant'
+      config:
+        dataDir: ''
+        defaultLocale: ''
+        toolTimeoutMs: 120000
+        # Cosy Voice：两条互斥链路，由 provider 决定走哪一条。
+        provider: aliyun
+        probeTimeoutMs: 8000
+        aliyun:
+          baseUrl: ''
+          workspaceId: ''
+          apiKey: ''
+          ttsModel: ''
+          asrModel: ''
+          voice: ''
+          pythonPath: ''
+        private:
+          cosyVoice:
+            address: ''
+            port: 50000
+          asr:
+            address: ''
+            port: 50000
+            protocol: http
+          voice: ''
+        # 本地音色库：单文件、总容量与一次试听文本的上限。
+        voices:
+          maxAudioBytes: 10485760
+          maxTotalAudioBytes: 209715200
+          maxTextChars: 500
+        # 语音会话：端点静音、空闲关闭、插话与单句上限。
+        session:
+          endpointSilenceMs: 3000
+          idleTimeoutMs: 15000
+          bargeInSpeechMs: 300
+          bargeInGuardMs: 250
+          maxUtteranceMs: 180000

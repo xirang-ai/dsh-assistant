@@ -1,0 +1,12 @@
+# pnpm 12 build approvals: dependencies allowed to run lifecycle scripts.
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/dsh-api-gateway@0.2.2-rc.5'
+  - '@deepseek-ai/dsh-client-locale@0.2.2-rc.5'
+  - '@deepseek-ai/dsh-client-ui-layout@0.2.2-rc.5'
+  - '@deepseek-ai/dsh-client-ui-primitives@0.2.2-rc.5'
+  - '@deepseek-ai/dsh-client-ui-sidebar@0.2.2-rc.5'
+  - '@deepseek-ai/dsh-home-paths@0.2.2-rc.5'
+  - '@deepseek-ai/dsh-tools@0.2.2-rc.5'
+  - '@deepseek-ai/dsh-typert-protocol@0.2.2-rc.5'
